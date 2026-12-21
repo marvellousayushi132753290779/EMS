@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { fetchDepartments } from '../../utils/EmployeeHelper'
 import axios from 'axios'
+import { API_BASE_URL } from '../../utils/api'
 
 const Add = () => {
     const navigate = useNavigate()
@@ -38,7 +39,7 @@ const Add = () => {
         })
 
         try {
-            const response = await axios.post('http://localhost:5000/api/employee/add', formDataObj, {
+            const response = await axios.post(`${API_BASE_URL}/api/employee/add`, formDataObj, {
                 headers: {
                     "Authorization": `Bearer ${localStorage.getItem('token')}`
                 }

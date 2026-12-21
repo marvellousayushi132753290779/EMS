@@ -1,5 +1,6 @@
 import axios from "axios";
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from '../../utils/api'
 
 const AttendanceReport = () => {
   const [report, setReport] = useState({});
@@ -19,7 +20,7 @@ const AttendanceReport = () => {
       }
 
       const response = await axios.get(
-        `http://localhost:5000/api/attendance/report?${query.toString()}`,
+        `${API_BASE_URL}/api/attendance/report?${query.toString()}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,

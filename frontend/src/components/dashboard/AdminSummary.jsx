@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import axios from 'axios'
 import { FaBuilding, FaCheckCircle, FaHourglassHalf, FaMoneyBillWave, FaTimesCircle, FaUsers, FaFileAlt } from 'react-icons/fa'
 import SummaryCard from './SummaryCard'
+import { API_BASE_URL } from '../../utils/api'
 
 const AdminSummary = () => {
   const [stats, setStats] = useState({
@@ -19,7 +20,7 @@ const AdminSummary = () => {
     const fetchStats = async () => {
       try {
         const token = localStorage.getItem('token')
-        const response = await axios.get('http://localhost:5000/api/employee/stats', {
+        const response = await axios.get(`${API_BASE_URL}/api/employee/stats`, {
           headers: { Authorization: `Bearer ${token}` }
         })
         if (response.data?.success && response.data?.stats) {

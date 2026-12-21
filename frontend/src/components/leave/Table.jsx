@@ -3,6 +3,7 @@ import axios from 'axios'
 import DataTable from 'react-data-table-component'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '../../context/authContext'
+import { API_BASE_URL } from '../../utils/api'
 
 const Table = () => {
   const { user } = useAuth()
@@ -24,7 +25,7 @@ const Table = () => {
     if (!user?._id) return
 
     try {
-      const response = await axios.get('http://localhost:5000/api/leave', {
+      const response = await axios.get(`${API_BASE_URL}/api/leave`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem('token')}`,
         },

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../../context/authContext';
 import axios from 'axios';
+import { API_BASE_URL } from '../../utils/api'
 
 const List = () => {
     const {user} = useAuth()
@@ -10,7 +11,7 @@ const List = () => {
 
     const fetchLeaves = async () => {
         try {
-            const response = await axios.get('http://localhost:5000/api/leave', {
+            const response = await axios.get(`${API_BASE_URL}/api/leave`, {
                 headers: {
                     Authorization: `Bearer ${localStorage.getItem("token")}`,
                 },

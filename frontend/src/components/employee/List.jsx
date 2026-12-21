@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { columns, EmployeeButtons } from '../../utils/EmployeeHelper'
 import DataTable from 'react-data-table-component'
 import axios from 'axios'
+import { API_BASE_URL } from '../../utils/api'
 
 const List = () => {
     const [employees, setEmployees] = useState([])
@@ -13,7 +14,7 @@ const List = () => {
     const fetchEmployees = async () => {
     setEmpLoading(true)
     try {
-      const response = await axios.get('http://localhost:5000/api/employee', {
+      const response = await axios.get(`${API_BASE_URL}/api/employee`, {
         headers: {
           "Authorization" : `Bearer ${localStorage.getItem('token')}`
         }
@@ -27,7 +28,7 @@ const List = () => {
           dept_name: emp.department.dept_name,
           name: emp.userId.name,
           dob: new Date(emp.dob).toLocaleDateString(),
-          profileImage: <img width={60} className='rounded-full' src={`http://localhost:5000/uploads/${emp.userId.profileImage}`}/>,
+          profileImage: <img width={60} className='rounded-full' src={`${API_BASE_URL}/uploads/${emp.userId.profileImage}`}/>,
           action: (<EmployeeButtons Id={emp._id}/>),
         }))
         setEmployees(data);

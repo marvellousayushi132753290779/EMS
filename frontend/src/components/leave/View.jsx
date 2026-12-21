@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { useLocation, useParams } from 'react-router-dom'
 import axios from 'axios'
 import { useAuth } from '../../context/authContext'
+import { API_BASE_URL } from '../../utils/api'
 
 const LeaveView = () => {
   const { id } = useParams()
@@ -14,7 +15,7 @@ const LeaveView = () => {
   useEffect(() => {
     const fetchLeave = async () => {
       try {
-        const response = await axios.get(`http://localhost:5000/api/leave/${id}`, {
+        const response = await axios.get(`${API_BASE_URL}/api/leave/${id}`, {
           headers: {
             Authorization: `Bearer ${localStorage.getItem('token')}`,
           },
@@ -41,7 +42,7 @@ const LeaveView = () => {
     try {
       setUpdating(true)
       const response = await axios.patch(
-        `http://localhost:5000/api/leave/status/${leave._id}`,
+        `${API_BASE_URL}/api/leave/status/${leave._id}`,
         { status },
         {
           headers: {
@@ -84,7 +85,7 @@ const LeaveView = () => {
             <div className='w-60 h-60 rounded-full bg-gray-100 flex items-center justify-center overflow-hidden'>
               {employeeUser?.profileImage ? (
                 <img
-                  src={`http://localhost:5000/uploads/${employeeUser.profileImage}`}
+                  src={`${API_BASE_URL}/uploads/${employeeUser.profileImage}`}
                   alt={employeeUser.name}
                   className='w-full h-full object-cover'
                 />

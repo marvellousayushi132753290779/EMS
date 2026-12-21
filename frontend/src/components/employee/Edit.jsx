@@ -2,14 +2,12 @@ import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { fetchDepartments } from '../../utils/EmployeeHelper'
 import axios from 'axios'
+import { API_BASE_URL } from '../../utils/api'
 
 const Edit = () => {
     const [employee, setEmployee] = useState({
         name: '',
-<<<<<<< HEAD
         email: '',
-=======
->>>>>>> 95d37c38a6f0020609e071c91f0bebbe75d176b7
         maritalStatus: '',
         designation: '',
         salary: 0,
@@ -34,7 +32,7 @@ const Edit = () => {
     useEffect(() => {
         const fetchEmployee = async () => {
       try {
-        const response = await axios.get(`http://localhost:5000/api/employee/${id}`, {
+        const response = await axios.get(`${API_BASE_URL}/api/employee/${id}`, {
           headers: {
             "Authorization" : `Bearer ${localStorage.getItem('token')}`
           },
@@ -44,12 +42,8 @@ const Edit = () => {
           const employee = response.data.employee  
           setEmployee((prev) => ({
             ...prev, 
-<<<<<<< HEAD
             name: employee.userId.name,
             email: employee.userId.email,
-=======
-            name: employee.userId.name, 
->>>>>>> 95d37c38a6f0020609e071c91f0bebbe75d176b7
             maritalStatus: employee.maritalStatus,
             designation: employee.designation,
             salary: employee.salary,
@@ -75,7 +69,7 @@ const Edit = () => {
         e.preventDefault();
 
         try {
-            const response = await axios.put(`http://localhost:5000/api/employee/${id}`, employee, {
+            const response = await axios.put(`${API_BASE_URL}/api/employee/${id}`, employee, {
                 headers: {
                     "Authorization": `Bearer ${localStorage.getItem('token')}`
                 }
@@ -111,7 +105,6 @@ const Edit = () => {
                     />
                 </div>
 
-<<<<<<< HEAD
                 {/* Email */}
                 <div>
                     <label className="block text-sm font-medium text-gray-700">
@@ -127,9 +120,6 @@ const Edit = () => {
                         required
                     />
                 </div>
-
-=======
->>>>>>> 95d37c38a6f0020609e071c91f0bebbe75d176b7
                 {/* Marital Status */}
                 <div>
                     <label className="block text-sm font-medium text-gray-700">

@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from './api'
 
 export const columns = [
     {
@@ -17,7 +18,7 @@ export const columns = [
     },
 ]
 
-const API_BASE = 'http://localhost:5000/api/department';
+const API_BASE = `${API_BASE_URL}/api/department`;
 
 export const DepartmentButtons = ({ DeptId, onDepartmentDelete }) => {
     const navigate = useNavigate()

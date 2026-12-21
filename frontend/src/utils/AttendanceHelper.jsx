@@ -1,5 +1,6 @@
 import React from 'react'
 import axios from 'axios'
+import { API_BASE_URL } from './api'
 
 export const columns = [
     {
@@ -33,15 +34,12 @@ export const columns = [
 
 export const AttendanceHelper = ({status, employeeId, statusChange}) => {
     const markEmployee = async (newStatus, employeeId) => {
-<<<<<<< HEAD
         // Normalize to match backend enum: Present, Absent, Sick, Leave
-=======
->>>>>>> 95d37c38a6f0020609e071c91f0bebbe75d176b7
         const status =
           newStatus.charAt(0).toUpperCase() + newStatus.slice(1).toLowerCase();
 
         const response = await axios.put(
-          `http://localhost:5000/api/attendance/update/${employeeId}`,
+          `${API_BASE_URL}/api/attendance/update/${employeeId}`,
           { status },
           {
             headers: {
