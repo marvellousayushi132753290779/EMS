@@ -15,7 +15,9 @@ import connectToDatabase from './db/db.js'
 const __filename = fileURLToPath(import.meta.url)
 const __dirname = path.dirname(__filename)
 
-loadEnv({ path: path.join(__dirname, '.env'), override: true })
+if (!process.env.VERCEL) {
+  loadEnv({ path: path.join(__dirname, '.env') })
+}
 
 const app = express()
 app.use(cors())
