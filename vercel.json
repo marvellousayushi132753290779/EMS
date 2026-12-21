@@ -21,16 +21,8 @@
       "destination": { "service": "server" }
     },
     {
-      "source": "/assets/(.*)",
+      "source": "/(.*)",
       "destination": { "service": "frontend" }
-    },
-    {
-      "source": "/vite.svg",
-      "destination": { "service": "frontend" }
-    },
-    {
-      "source": "/((?!api/|uploads/|assets/|vite\\.svg).*)",
-      "destination": "/index.html"
     }
   ]
 }

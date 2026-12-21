@@ -139,7 +139,7 @@ const forgotPassword = async (req, res) => {
         await user.save()
 
         const frontendUrl = process.env.FRONTEND_URL || 'http://localhost:5173'
-        const resetUrl = `${frontendUrl}/reset-password?token=${resetToken}`
+        const resetUrl = `${frontendUrl}/#/reset-password?token=${resetToken}`
 
         const emailResult = await sendPasswordResetEmail(user.email, resetUrl)
 
