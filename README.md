@@ -48,9 +48,9 @@ npm install
 Create or update `server/.env`:
 ```env
 PORT=5000
-MONGODB_URL=mongodb://localhost:27017/attendance
+MONGODB_URL=mongodb+srv://marvellousayushi:<db_password>@cluster1.nqpnplm.mongodb.net/attendance
 JWT_KEY=your_jwt_secret
-FRONTEND_URL=http://localhost:5173
+FRONTEND_URL=https://ems-two-wine.vercel.app
 ```
 Start the server:
 ```bash
